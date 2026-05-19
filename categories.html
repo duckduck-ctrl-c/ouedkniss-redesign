@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explorez toutes les categories sur Ouedkniss.">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>Categories - Ouedkniss</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f0f1a;
+            --accent: #ff3366;
+            --accent-secondary: #ff6b35;
+            --surface: #1a1a2e;
+            --surface-light: #252542;
+            --surface-hover: #2d2d4a;
+            --text: #ffffff;
+            --text-muted: #8b8ba8;
+            --gold: #ffd93d;
+            --success: #00d26a;
+            --gradient-hero: linear-gradient(135deg, #ff3366 0%, #ff6b35 50%, #ffd93d 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', 'Cairo', sans-serif; background: var(--primary); color: var(--text); min-height: 100vh; }
+        [dir="rtl"] body { font-family: 'Cairo', 'Outfit', sans-serif; }
+
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(15, 15, 26, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        .logo-mark { width: 44px; height: 44px; background: var(--gradient-hero); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; color: white; position: relative; overflow: hidden; }
+        .logo-mark::after { content: ''; position: absolute; inset: 2px; background: var(--primary); border-radius: 10px; z-index: 0; }
+        .logo-mark span { position: relative; z-index: 1; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-text { font-family: 'Cairo', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--text); }
+        .logo-text span { background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-center { display: flex; align-items: center; gap: 0.5rem; }
+        .nav-link { padding: 0.6rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; border-radius: 8px; transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--text); background: var(--surface-light); }
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .btn { padding: 0.7rem 1.4rem; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-outline { background: transparent; border: 1.5px solid rgba(255, 51, 102, 0.4); color: var(--accent); }
+        .btn-outline:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .btn-primary { background: var(--gradient-hero); color: white; box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 51, 102, 0.4); }
+        .btn-icon { width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surface-light); border-radius: 10px; color: var(--text-muted); transition: all 0.3s; }
+        .btn-icon:hover { background: var(--accent); color: white; }
+        .lang-switcher { position: relative; }
+        .lang-btn { display: flex; align-items: center; gap: 0.5rem; background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; transition: all 0.3s; }
+        .lang-btn:hover { border-color: var(--accent); color: var(--text); }
+        .lang-dropdown { position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 10px; padding: 0.5rem; min-width: 120px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); z-index: 1001; }
+        .lang-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .lang-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border-radius: 6px; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; transition: all 0.3s; }
+        .lang-option:hover, .lang-option.active { background: var(--surface-light); color: var(--text); }
+        .lang-option.active { color: var(--accent); }
+        .lang-flag { width: 20px; height: 14px; border-radius: 2px; object-fit: cover; }
+        .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; flex-direction: column; gap: 5px; }
+        .mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--text); }
+
+        .page-header { padding: 8rem 2rem 3rem; text-align: center; background: linear-gradient(180deg, var(--primary) 0%, var(--surface) 100%); }
+        .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .page-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .categories-wrapper { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; }
+        
+        .category-section { margin-bottom: 4rem; }
+        .category-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .category-section-title { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.75rem; }
+        .category-section-title .icon { width: 40px; height: 40px; background: var(--surface-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .view-all { color: var(--accent); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; }
+
+        .subcategories { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+        .subcategory-card { background: var(--surface); border-radius: 14px; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.03); text-decoration: none; display: block; }
+        .subcategory-card:hover { transform: translateY(-5px); border-color: rgba(255, 51, 102, 0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .subcategory-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+        .subcategory-card span { font-size: 0.8rem; color: var(--text-muted); }
+
+        .footer { background: var(--surface); padding: 3rem 2rem 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: 4rem; }
+        .footer-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+        .footer-brand p { color: var(--text-muted); margin-top: 1rem; line-height: 1.7; }
+        .footer h4 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.6rem; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom { max-width: 1400px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .footer-bottom span { color: var(--text-muted); font-size: 0.9rem; }
+        .social-links { display: flex; gap: 0.75rem; }
+        .social-links a { width: 40px; height: 40px; background: var(--surface-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.3s; }
+        .social-links a:hover { background: var(--accent); color: white; }
+
+        .mobile-menu { display: none; position: fixed; inset: 0; background: var(--primary); z-index: 999; padding: 2rem; flex-direction: column; gap: 0.5rem; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .mobile-menu.active { display: flex; opacity: 1; visibility: visible; }
+        .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.3rem; padding: 1rem 0; border-bottom: 1px solid var(--surface-light); transform: translateX(-20px); opacity: 0; transition: all 0.3s ease; }
+        .mobile-menu.active a { transform: translateX(0); opacity: 1; }
+        .mobile-menu.active a:nth-child(2) { transition-delay: 0.05s; }
+        .mobile-menu.active a:nth-child(3) { transition-delay: 0.1s; }
+        .mobile-menu.active a:nth-child(4) { transition-delay: 0.15s; }
+        .mobile-menu.active a:nth-child(5) { transition-delay: 0.2s; }
+        .mobile-menu-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: background 0.3s; }
+        .mobile-menu-close:hover { background: var(--surface-light); }
+
+        @media (max-width: 1024px) { .footer-container { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) {
+            .nav-center, .nav-actions .btn:not(.btn-icon) { display: none; }
+            .mobile-toggle { display: flex; }
+            .subcategories { grid-template-columns: repeat(2, 1fr); }
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeInUp 0.5s ease forwards; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-light); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+        html { scroll-behavior: smooth; }
+        body { opacity: 0; animation: pageFadeIn 0.4s ease forwards; }
+        @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        *:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+        ::selection { background: rgba(255, 51, 102, 0.3); color: var(--text); }
+    
+        [data-tooltip] { position: relative; }
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: var(--surface);
+            color: var(--text);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-mark"><span>OK</span></div>
+                <span class="logo-text">Oued<span>kniss</span></span>
+            </a>
+            <div class="nav-center">
+                <a href="index.html" class="nav-link" data-i18n="home">Accueil</a>
+                <a href="categories.html" class="nav-link active" data-i18n="categories">Categories</a>
+                <a href="listings.html" class="nav-link" data-i18n="listings">Annonces</a>
+                <a href="search.html" class="nav-link" data-i18n="search">Recherche</a>
+            </div>
+            <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button class="lang-btn" onclick="toggleLangDropdown()">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                        <span id="currentLang">FR</span>
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option active" data-lang="fr" onclick="setLanguage('fr')"><span class="lang-flag">🇩🇿</span> Français</div>
+                        <div class="lang-option" data-lang="ar" onclick="setLanguage('ar')"><span class="lang-flag">🇩🇿</span> العربية</div>
+                        <div class="lang-option" data-lang="en" onclick="setLanguage('en')"><span class="lang-flag">🇬🇧</span> English</div>
+                    </div>
+                </div>
+                <button class="btn-icon" data-tooltip="Messages" data-i18n-title="messages"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/></svg></button>
+                <button class="btn-icon" data-tooltip="Favoris" data-i18n-title="favorites"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+                <button class="btn btn-outline" onclick="location.href='post.html'" data-i18n="post_ad">+ Publier</button>
+                <button class="btn btn-primary" data-i18n="login" onclick="location.href='login.html'">Connexion</button>
+            </div>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+        <a href="index.html" data-i18n="home">Accueil</a>
+        <a href="categories.html" data-i18n="categories">Categories</a>
+        <a href="listings.html" data-i18n="listings">Annonces</a>
+        <a href="search.html" data-i18n="search">Recherche</a>
+        <a href="post.html" data-i18n="post_ad">Publier une annonce</a>
+    </div>
+
+    <div class="page-header">
+        <h1 data-i18n="all_categories_page">Toutes les Categories</h1>
+        <p data-i18n="all_categories_subtitle">Explorez des milliers d'annonces dans toutes les categories</p>
+    </div>
+
+    <div class="categories-wrapper">
+        <section class="category-section">
+            <div class="category-section-header">
+                <h2 class="category-section-title">
+                    <span class="icon"><svg width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v5h-7V8zM1 17l4-8h12l4 8H1z"/></svg></span>
+                    <span data-i18n="vehicles">Vehicules</span>
+                </h2>
+                <a href="listings.html?cat=vehicules" class="view-all"><span data-i18n="view_all">Voir tout</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="subcategories">
+                <a href="listings.html?sub=voitures" class="subcategory-card"><h3 data-i18n="cars">Voitures</h3><span>15k+</span></a>
+                <a href="listings.html?sub=motos" class="subcategory-card"><h3 data-i18n="motorcycles">Motos & Scooters</h3><span>3k+</span></a>
+                <a href="listings.html?sub=camions" class="subcategory-card"><h3 data-i18n="trucks">Camions & Utilitaires</h3><span>2k+</span></a>
+                <a href="listings.html?sub=nautique" class="subcategory-card"><h3 data-i18n="boats">Bateaux & Nautisme</h3><span>500+</span></a>
+                <a href="listings.html?sub=pieces" class="subcategory-card"><h3 data-i18n="spare_parts">Pieces Detachees</h3><span>8k+</span></a>
+                <a href="listings.html?sub=location" class="subcategory-card"><h3 data-i18n="vehicle_rental">Location Vehicules</h3><span>1k+</span></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-section-header">
+                <h2 class="category-section-title">
+                    <span class="icon"><svg width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg></span>
+                    <span data-i18n="real_estate">Immobilier</span>
+                </h2>
+                <a href="listings.html?cat=immobilier" class="view-all"><span data-i18n="view_all">Voir tout</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="subcategories">
+                <a href="listings.html?sub=appartements" class="subcategory-card"><h3 data-i18n="apartments">Appartements</h3><span>6k+</span></a>
+                <a href="listings.html?sub=villas" class="subcategory-card"><h3 data-i18n="villas">Villas & Maisons</h3><span>4k+</span></a>
+                <a href="listings.html?sub=terrains" class="subcategory-card"><h3 data-i18n="land">Terrains</h3><span>3k+</span></a>
+                <a href="listings.html?sub=commercial" class="subcategory-card"><h3 data-i18n="commercial">Locaux Commerciaux</h3><span>2k+</span></a>
+                <a href="listings.html?sub=vacances" class="subcategory-card"><h3 data-i18n="vacation">Locations Vacances</h3><span>1.5k+</span></a>
+                <a href="listings.html?sub=colocation" class="subcategory-card"><h3 data-i18n="colocation">Colocation</h3><span>800+</span></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-section-header">
+                <h2 class="category-section-title">
+                    <span class="icon"><svg width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                    <span data-i18n="electronics">Electronique</span>
+                </h2>
+                <a href="listings.html?cat=electronique" class="view-all"><span data-i18n="view_all">Voir tout</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="subcategories">
+                <a href="listings.html?sub=telephones" class="subcategory-card"><h3 data-i18n="phones">Telephones</h3><span>10k+</span></a>
+                <a href="listings.html?sub=ordinateurs" class="subcategory-card"><h3 data-i18n="computers">Ordinateurs</h3><span>7k+</span></a>
+                <a href="listings.html?sub=tablets" class="subcategory-card"><h3 data-i18n="tablets">Tablets & iPads</h3><span>3k+</span></a>
+                <a href="listings.html?sub=tv" class="subcategory-card"><h3 data-i18n="tv">TV & Home Cinema</h3><span>4k+</span></a>
+                <a href="listings.html?sub=audio" class="subcategory-card"><h3 data-i18n="audio">Audio & Hifi</h3><span>5k+</span></a>
+                <a href="listings.html?sub=jeux" class="subcategory-card"><h3 data-i18n="games">Consoles & Jeux</h3><span>4k+</span></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-section-header">
+                <h2 class="category-section-title">
+                    <span class="icon"><svg width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg></span>
+                    <span data-i18n="fashion">Mode & Beaute</span>
+                </h2>
+                <a href="listings.html?cat=mode" class="view-all"><span data-i18n="view_all">Voir tout</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="subcategories">
+                <a href="listings.html?sub=vêtements" class="subcategory-card"><h3 data-i18n="clothing">Vetements</h3><span>12k+</span></a>
+                <a href="listings.html?sub=chaussures" class="subcategory-card"><h3 data-i18n="shoes">Chaussures</h3><span>6k+</span></a>
+                <a href="listings.html?sub=sacs" class="subcategory-card"><h3 data-i18n="bags">Sacs & Accessoires</h3><span>5k+</span></a>
+                <a href="listings.html?sub=montres" class="subcategory-card"><h3 data-i18n="watches">Montres & Bijoux</h3><span>4k+</span></a>
+                <a href="listings.html?sub=cosmetiques" class="subcategory-card"><h3 data-i18n="cosmetics">Cosmetiques</h3><span>3k+</span></a>
+                <a href="listings.html?sub=vetements-homme" class="subcategory-card"><h3 data-i18n="men_fashion">Mode Homme</h3><span>4k+</span></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-section-header">
+                <h2 class="category-section-title">
+                    <span class="icon"><svg width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></span>
+                    <span data-i18n="jobs">Emplois</span>
+                </h2>
+                <a href="listings.html?cat=emplois" class="view-all"><span data-i18n="view_all">Voir tout</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="subcategories">
+                <a href="listings.html?sub=offres-emploi" class="subcategory-card"><h3 data-i18n="job_offers">Offres d'Emploi</h3><span>5k+</span></a>
+                <a href="listings.html?sub=formations" class="subcategory-card"><h3 data-i18n="training">Formations</h3><span>2k+</span></a>
+                <a href="listings.html?sub=stages" class="subcategory-card"><h3 data-i18n="internships">Stages</h3><span>1k+</span></a>
+                <a href="listings.html?sub=freelance" class="subcategory-card"><h3 data-i18n="freelance">Freelance</h3><span>800+</span></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <div class="category-section-header">
+                <h2 class="category-section-title">
+                    <span class="icon"><svg width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></span>
+                    <span data-i18n="services">Services</span>
+                </h2>
+                <a href="listings.html?cat=services" class="view-all"><span data-i18n="view_all">Voir tout</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="subcategories">
+                <a href="listings.html?sub=batiment" class="subcategory-card"><h3 data-i18n="construction">Batiment & Construction</h3><span>3k+</span></a>
+                <a href="listings.html?sub=informatique" class="subcategory-card"><h3 data-i18n="it_web">Informatique & Web</h3><span>4k+</span></a>
+                <a href="listings.html?sub=evenementiel" class="subcategory-card"><h3 data-i18n="events">Evenementiel</h3><span>1.5k+</span></a>
+                <a href="listings.html?sub=courses" class="subcategory-card"><h3 data-i18n="delivery">Courses & Livraison</h3><span>1k+</span></a>
+                <a href="listings.html?sub=education" class="subcategory-card"><h3 data-i18n="tutoring">Cours & Soutien</h3><span>2k+</span></a>
+                <a href="listings.html?sub=demenagement" class="subcategory-card"><h3 data-i18n="moving">Demenagement</h3><span>800+</span></a>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-mark"><span>OK</span></div>
+                    <span class="logo-text">Oued<span>kniss</span></span>
+                </a>
+                <p data-i18n="footer_desc">La plus grande plateforme d'annonces en Algerie.</p>
+            </div>
+            <div>
+                <h4 data-i18n="footer_categories">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="listings.html?cat=vehicules" data-i18n="vehicles">Vehicules</a></li>
+                    <li><a href="listings.html?cat=immobilier" data-i18n="real_estate">Immobilier</a></li>
+                    <li><a href="listings.html?cat=electronique" data-i18n="electronics">Electronique</a></li>
+                    <li><a href="listings.html?cat=mode" data-i18n="fashion">Mode</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_information">Informations</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-i18n="about">A propos</a></li>
+                    <li><a href="#" data-i18n="contact">Contact</a></li>
+                    <li><a href="#" data-i18n="faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_legal">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-i18n="terms">Conditions</a></li>
+                    <li><a href="#" data-i18n="privacy">Confidentialite</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 Ouedkniss. <span data-i18n="copyright">Tous droits reserves.</span></span>
+            <div class="social-links">
+                <a href="#"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                <a href="#"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script>
+                function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+function toggleLangDropdown() {
+            document.getElementById('langDropdown').classList.toggle('active');
+        }
+                // Active Nav Link Highlighting
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+document.addEventListener('click', (e) => {
+            if (!e.target.closest('.lang-switcher')) {
+                document.getElementById('langDropdown').classList.remove('active');
+            }
+        });
+
+        
+        const cards = document.querySelectorAll('.subcategory-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 0.05}s`;
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, { threshold: 0.1 });
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

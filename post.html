@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Publiez votre annonce gratuitement sur Ouedkniss.">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>Publier une annonce - Ouedkniss</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f0f1a;
+            --accent: #ff3366;
+            --accent-secondary: #ff6b35;
+            --surface: #1a1a2e;
+            --surface-light: #252542;
+            --text: #ffffff;
+            --text-muted: #8b8ba8;
+            --gold: #ffd93d;
+            --success: #00d26a;
+            --error: #ff4444;
+            --gradient-hero: linear-gradient(135deg, #ff3366 0%, #ff6b35 50%, #ffd93d 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', 'Cairo', sans-serif; background: var(--primary); color: var(--text); min-height: 100vh; }
+        [dir="rtl"] body { font-family: 'Cairo', 'Outfit', sans-serif; }
+
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(15, 15, 26, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        .logo-mark { width: 44px; height: 44px; background: var(--gradient-hero); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; color: white; position: relative; overflow: hidden; }
+        .logo-mark::after { content: ''; position: absolute; inset: 2px; background: var(--primary); border-radius: 10px; z-index: 0; }
+        .logo-mark span { position: relative; z-index: 1; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-text { font-family: 'Cairo', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--text); }
+        .logo-text span { background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .lang-switcher { position: relative; }
+        .lang-btn { display: flex; align-items: center; gap: 0.5rem; background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; transition: all 0.3s; }
+        .lang-btn:hover { border-color: var(--accent); color: var(--text); }
+        .lang-dropdown { position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 10px; padding: 0.5rem; min-width: 120px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); z-index: 1001; }
+        .lang-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .lang-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border-radius: 6px; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; transition: all 0.3s; }
+        .lang-option:hover, .lang-option.active { background: var(--surface-light); color: var(--text); }
+        .lang-option.active { color: var(--accent); }
+        .lang-flag { width: 20px; height: 14px; border-radius: 2px; object-fit: cover; }
+
+        .post-wrapper { max-width: 800px; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
+
+        .post-header { text-align: center; margin-bottom: 2.5rem; }
+        .post-header h1 { font-size: 2.2rem; font-weight: 800; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .post-header p { color: var(--text-muted); font-size: 1rem; }
+
+        .progress-bar { display: flex; align-items: center; justify-content: center; margin-bottom: 2.5rem; position: relative; }
+        .progress-bar::before { content: ''; position: absolute; top: 50%; left: 15%; right: 15%; height: 2px; background: var(--surface-light); transform: translateY(-50%); z-index: 0; }
+        .progress-line { position: absolute; top: 50%; left: 15%; height: 2px; background: var(--gradient-hero); transform: translateY(-50%); z-index: 1; transition: width 0.5s ease; }
+        .step-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 2; flex: 1; max-width: 120px; }
+        .step-circle { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-light); border: 2px solid var(--surface-light); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; transition: all 0.4s ease; }
+        .step-item.active .step-circle { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 20px rgba(255, 51, 102, 0.4); transform: scale(1.1); }
+        .step-item.completed .step-circle { background: var(--success); border-color: var(--success); }
+        .step-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; text-align: center; transition: color 0.3s; }
+        .step-item.active .step-label { color: var(--accent); font-weight: 600; }
+        .step-item.completed .step-label { color: var(--success); }
+
+        .form-card { background: var(--surface); border-radius: 24px; padding: 2.5rem; border: 1px solid rgba(255,255,255,0.03); box-shadow: 0 20px 60px rgba(0,0,0,0.3); position: relative; overflow: hidden; }
+        .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-hero); }
+
+        .step-panel { display: none; animation: fadeSlideIn 0.4s ease; }
+        .step-panel.active { display: block; }
+        @keyframes fadeSlideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .form-section-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .form-section-title svg { color: var(--accent); }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text); }
+        .form-group label .required { color: var(--accent); margin-left: 2px; }
+
+        .form-input { width: 100%; background: var(--surface-light); border: 1.5px solid rgba(255,255,255,0.05); padding: 0.85rem 1rem; border-radius: 12px; color: var(--text); font-size: 0.95rem; transition: all 0.3s; font-family: inherit; }
+        .form-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.15); }
+        .form-input::placeholder { color: var(--text-muted); opacity: 0.6; }
+        textarea.form-input { min-height: 140px; resize: vertical; line-height: 1.6; }
+        .form-input.error { border-color: var(--error); }
+        .form-input.valid { border-color: var(--success); }
+
+        .char-counter { text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem; }
+        .char-counter.warn { color: var(--gold); }
+        .char-counter.limit { color: var(--error); }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .form-select { width: 100%; background: var(--surface-light); border: 1.5px solid rgba(255,255,255,0.05); padding: 0.85rem 1rem; border-radius: 12px; color: var(--text); font-size: 0.95rem; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b8ba8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; transition: all 0.3s; font-family: inherit; }
+        .form-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.15); }
+
+        .price-input-wrap { display: flex; align-items: stretch; gap: 0; }
+        .price-prefix { background: var(--surface-light); padding: 0.85rem 1rem; border: 1.5px solid rgba(255,255,255,0.05); border-right: none; border-radius: 12px 0 0 12px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; white-space: nowrap; }
+        .price-input-wrap .form-input { border-radius: 0 12px 12px 0; }
+
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--surface-light); border-radius: 12px; margin-top: 0.5rem; }
+        .toggle-label { font-size: 0.9rem; font-weight: 500; }
+        .toggle-sublabel { font-size: 0.75rem; color: var(--text-muted); }
+        .toggle-switch { position: relative; width: 48px; height: 26px; cursor: pointer; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider { position: absolute; inset: 0; background: var(--surface); border-radius: 26px; transition: 0.3s; }
+        .toggle-slider::before { content: ''; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: var(--text-muted); border-radius: 50%; transition: 0.3s; }
+        .toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+        .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); background: white; }
+
+        .upload-zone { background: var(--surface-light); border: 2px dashed rgba(255,255,255,0.1); border-radius: 16px; padding: 2.5rem; text-align: center; cursor: pointer; transition: all 0.3s; position: relative; }
+        .upload-zone:hover, .upload-zone.dragover { border-color: var(--accent); background: rgba(255, 51, 102, 0.05); }
+        .upload-zone.dragover { transform: scale(1.01); }
+        .upload-zone svg { color: var(--text-muted); margin-bottom: 1rem; }
+        .upload-zone p { color: var(--text); font-size: 0.95rem; font-weight: 500; }
+        .upload-zone span { color: var(--accent); text-decoration: underline; }
+        .upload-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+        .preview-item { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--surface-light); border: 1px solid rgba(255,255,255,0.05); animation: scaleIn 0.3s ease; }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+        .preview-remove { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; background: rgba(0,0,0,0.7); border-radius: 50%; border: none; color: white; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .preview-remove:hover { background: var(--error); transform: scale(1.1); }
+        .preview-item.is-main { border: 2px solid var(--accent); }
+        .preview-main-badge { position: absolute; bottom: 4px; left: 4px; background: var(--accent); color: white; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+
+        .tags-input-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.6rem 0.75rem; background: var(--surface-light); border: 1.5px solid rgba(255,255,255,0.05); border-radius: 12px; min-height: 48px; align-items: center; transition: all 0.3s; }
+        .tags-input-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.15); }
+        .tag { display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(255, 51, 102, 0.15); color: var(--accent); padding: 0.3rem 0.6rem; border-radius: 8px; font-size: 0.8rem; font-weight: 500; }
+        .tag-remove { cursor: pointer; font-size: 14px; line-height: 1; opacity: 0.7; transition: opacity 0.2s; }
+        .tag-remove:hover { opacity: 1; }
+        .tags-input-wrap input { flex: 1; min-width: 100px; background: transparent; border: none; color: var(--text); font-size: 0.9rem; outline: none; font-family: inherit; }
+        .tags-input-wrap input::placeholder { color: var(--text-muted); opacity: 0.5; }
+
+        .form-actions { display: flex; gap: 1rem; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .btn { padding: 0.85rem 2rem; border-radius: 12px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; font-family: inherit; }
+        .btn-back { background: transparent; color: var(--text-muted); border: 1.5px solid rgba(255,255,255,0.1); }
+        .btn-back:hover { border-color: var(--text); color: var(--text); }
+        .btn-secondary { background: var(--surface-light); color: var(--text); border: 1px solid rgba(255,255,255,0.05); }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-primary { background: var(--gradient-hero); color: white; box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 51, 102, 0.4); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+        .btn-spacer { flex: 1; }
+
+        .success-overlay { position: fixed; inset: 0; background: rgba(15, 15, 26, 0.95); display: none; align-items: center; justify-content: center; z-index: 2000; animation: fadeIn 0.3s ease; }
+        .success-overlay.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .success-card { background: var(--surface); border-radius: 24px; padding: 3rem; text-align: center; max-width: 450px; width: 90%; animation: scaleUp 0.4s ease; border: 1px solid rgba(255,255,255,0.05); }
+        @keyframes scaleUp { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .success-icon { width: 80px; height: 80px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+        .success-icon svg { width: 40px; height: 40px; color: white; }
+        .success-card h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        .success-card p { color: var(--text-muted); margin-bottom: 2rem; }
+        .success-actions { display: flex; gap: 1rem; justify-content: center; }
+
+        .footer { background: var(--surface); padding: 2rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 4rem; text-align: center; }
+        .footer p { color: var(--text-muted); font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .form-actions { flex-direction: column; }
+            .btn-spacer { display: none; }
+            .form-card { padding: 1.5rem; }
+            .post-header h1 { font-size: 1.7rem; }
+            .step-label { font-size: 0.65rem; }
+            .step-circle { width: 34px; height: 34px; font-size: 0.8rem; }
+            .preview-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+            .success-card { padding: 2rem; }
+            .success-actions { flex-direction: column; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-light); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+        html { scroll-behavior: smooth; }
+        body { opacity: 0; animation: pageFadeIn 0.4s ease forwards; }
+        @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        *:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+        ::selection { background: rgba(255, 51, 102, 0.3); color: var(--text); }
+    
+        [data-tooltip] { position: relative; }
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: var(--surface);
+            color: var(--text);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><div class="logo-mark"><span>OK</span></div><span class="logo-text">Oued<span>kniss</span></span></a>
+            <div class="lang-switcher">
+                <button class="lang-btn" onclick="toggleLangDropdown()">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    <span id="currentLang">FR</span>
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-option active" data-lang="fr" onclick="setLanguage('fr')"><span class="lang-flag">🇩🇿</span> Français</div>
+                    <div class="lang-option" data-lang="ar" onclick="setLanguage('ar')"><span class="lang-flag">🇩🇿</span> العربية</div>
+                    <div class="lang-option" data-lang="en" onclick="setLanguage('en')"><span class="lang-flag">🇬🇧</span> English</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="post-wrapper">
+        <div class="post-header">
+            <h1 data-i18n="post_ad_title">Publier une annonce</h1>
+            <p data-i18n="post_ad_subtitle">C'est gratuit et rapide. Completez le formulaire ci-dessous.</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-line" id="progressLine" style="width: 0%;"></div>
+            <div class="step-item active" data-step="1">
+                <div class="step-circle">1</div>
+                <span class="step-label" data-i18n="general_info">Informations</span>
+            </div>
+            <div class="step-item" data-step="2">
+                <div class="step-circle">2</div>
+                <span class="step-label" data-i18n="location_section">Localisation</span>
+            </div>
+            <div class="step-item" data-step="3">
+                <div class="step-circle">3</div>
+                <span class="step-label" data-i18n="photos_section">Photos</span>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <!-- Step 1: General Info -->
+            <div class="step-panel active" id="step1">
+                <h3 class="form-section-title">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                    <span data-i18n="general_info">Informations generales</span>
+                </h3>
+
+                <div class="form-group">
+                    <label data-i18n="ad_category">Categorie <span class="required">*</span></label>
+                    <select class="form-select" id="categorySelect" onchange="updateSubcategories()">
+                        <option value="" data-i18n="select_category">Selectionnez une categorie</option>
+                        <option value="vehicules" data-i18n="vehicles">Vehicules</option>
+                        <option value="immobilier" data-i18n="real_estate">Immobilier</option>
+                        <option value="electronique" data-i18n="electronics">Electronique</option>
+                        <option value="mode" data-i18n="fashion">Mode & Beaute</option>
+                        <option value="emplois" data-i18n="jobs">Emplois</option>
+                        <option value="services" data-i18n="services">Services</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="subcategoryGroup" style="display:none;">
+                    <label data-i18n="subcategory">Sous-categorie</label>
+                    <select class="form-select" id="subcategorySelect"></select>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="ad_title_detail">Titre de l'annonce <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="adTitle" data-i18n-placeholder="title_placeholder" placeholder="Ex: iPhone 15 Pro 256GB - Comme neuf" maxlength="100" oninput="updateCharCounter(this, 'titleCounter', 100)">
+                    <div class="char-counter" id="titleCounter">0 / 100</div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="desc_detail">Description <span class="required">*</span></label>
+                    <textarea class="form-input" id="adDesc" data-i18n-placeholder="desc_placeholder" placeholder="Decrivez votre article en detail : etat, caracteristiques, histoire..." maxlength="2000" oninput="updateCharCounter(this, 'descCounter', 2000)"></textarea>
+                    <div class="char-counter" id="descCounter">0 / 2000</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="ad_price">Prix <span class="required">*</span></label>
+                        <div class="price-input-wrap">
+                            <span class="price-prefix">DA</span>
+                            <input type="number" class="form-input" id="adPrice" data-i18n-placeholder="ad_price_placeholder" placeholder="0" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="condition">Etat</label>
+                        <select class="form-select" id="adCondition">
+                            <option value="" data-i18n="select">Selectionnez</option>
+                            <option value="neuf" data-i18n="condition_new">Neuf</option>
+                            <option value="comme-neuf" data-i18n="condition_like_new">Comme neuf</option>
+                            <option value="bon" data-i18n="condition_good">Bon etat</option>
+                            <option value="acceptable" data-i18n="condition_acceptable">Acceptable</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label" data-i18n="negotiable">Prix negociable</div>
+                        <div class="toggle-sublabel" data-i18n="negotiable_hint">Les acheteurs peuvent proposer un prix</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="negotiableToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label data-i18n="tags">Mots-cles</label>
+                    <div class="tags-input-wrap" id="tagsWrap">
+                        <input type="text" id="tagsInput" data-i18n-placeholder="tags_placeholder" placeholder="Appuyez Entree pour ajouter" onkeydown="handleTagInput(event)">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <div class="btn-spacer"></div>
+                    <button class="btn btn-secondary" onclick="saveDraft()" data-i18n="draft">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                        Brouillon
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep(2)" data-i18n="continue">
+                        Continuer
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Location & Contact -->
+            <div class="step-panel" id="step2">
+                <h3 class="form-section-title">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span data-i18n="location_section">Localisation & Contact</span>
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="wilaya">Wilaya <span class="required">*</span></label>
+                        <select class="form-select" id="wilayaSelect" onchange="updateCommunes()">
+                            <option value="" data-i18n="select">Selectionnez</option>
+                            <option>01 - Adrar</option><option>02 - Chlef</option><option>03 - Laghouat</option><option>04 - Oum El Bouaghi</option><option>05 - Batna</option><option>06 - Bejaia</option><option>07 - Biskra</option><option>08 - Bechar</option><option>09 - Blida</option><option>10 - Bouira</option><option>11 - Tamanrasset</option><option>12 - Tebessa</option><option>13 - Tlemcen</option><option>14 - Tiaret</option><option>15 - Tizi Ouzou</option><option>16 - Alger</option><option>17 - Djelfa</option><option>18 - Jijel</option><option>19 - Setif</option><option>20 - Saida</option><option>21 - Skikda</option><option>22 - Sidi Bel Abbes</option><option>23 - Annaba</option><option>24 - Guelma</option><option>25 - Constantine</option><option>26 - Medea</option><option>27 - Mostaganem</option><option>28 - M'Sila</option><option>29 - Mascara</option><option>30 - Ouargla</option><option>31 - Oran</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="commune">Commune</label>
+                        <select class="form-select" id="communeSelect">
+                            <option value="" data-i18n="select">Selectionnez</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="phone">Telephone</label>
+                    <input type="tel" class="form-input" id="phoneInput" placeholder="0XXX XX XX XX" maxlength="14" oninput="formatPhone(this)">
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label" data-i18n="show_phone">Afficher le telephone</div>
+                        <div class="toggle-sublabel" data-i18n="show_phone_hint">Visible sur votre annonce</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="showPhoneToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-back" onclick="prevStep(1)">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        <span data-i18n="back">Retour</span>
+                    </button>
+                    <div class="btn-spacer"></div>
+                    <button class="btn btn-primary" onclick="nextStep(3)" data-i18n="continue">
+                        Continuer
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Photos & Publish -->
+            <div class="step-panel" id="step3">
+                <h3 class="form-section-title">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span data-i18n="photos_section">Photos</span>
+                </h3>
+
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    <p><span data-i18n="drag_photos">Glissez vos photos ici ou</span> <span data-i18n="browse">parcourez</span></p>
+                    <p class="upload-hint" data-i18n="photo_hint">PNG, JPG, GIF - Max 5 MB - 20 photos max</p>
+                    <input type="file" id="fileInput" multiple accept="image/*" style="display:none" onchange="handleFiles(this.files)">
+                </div>
+
+                <div class="preview-grid" id="previewGrid"></div>
+
+                <div class="form-actions">
+                    <button class="btn btn-back" onclick="prevStep(2)">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        <span data-i18n="back">Retour</span>
+                    </button>
+                    <div class="btn-spacer"></div>
+                    <button class="btn btn-secondary" onclick="saveDraft()" data-i18n="draft">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                        Brouillon
+                    </button>
+                    <button class="btn btn-primary" onclick="publishAd()" id="publishBtn" data-i18n="publish_btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Publier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-card">
+            <div class="success-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h2 data-i18n="success_title">Annonce publiee !</h2>
+            <p data-i18n="success_desc">Votre annonce est maintenant visible sur Ouedkniss.</p>
+            <div class="success-actions">
+                <a href="index.html" class="btn btn-secondary" data-i18n="home">Accueil</a>
+                <a href="post.html" class="btn btn-primary" data-i18n="publish_another">Publier une autre</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2024 Ouedkniss. <span data-i18n="copyright">Tous droits reserves.</span></p>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script>
+        function toggleLangDropdown() {
+            document.getElementById('langDropdown').classList.toggle('active');
+        }
+                // Active Nav Link Highlighting
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+document.addEventListener('click', (e) => {
+            if (!e.target.closest('.lang-switcher')) {
+                document.getElementById('langDropdown').classList.remove('active');
+            }
+        });
+
+
+        let currentStep = 1;
+        let uploadedFiles = [];
+
+        function updateProgress(step) {
+            document.querySelectorAll('.step-item').forEach(item => {
+                const s = parseInt(item.dataset.step);
+                item.classList.remove('active', 'completed');
+                if (s === step) item.classList.add('active');
+                else if (s < step) item.classList.add('completed');
+            });
+            const pct = ((step - 1) / 2) * 70;
+            document.getElementById('progressLine').style.width = pct + '%';
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            currentStep = step;
+            updateProgress(step);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep(step) {
+            if (currentStep === 1) {
+                const cat = document.getElementById('categorySelect').value;
+                const title = document.getElementById('adTitle').value.trim();
+                const desc = document.getElementById('adDesc').value.trim();
+                const price = document.getElementById('adPrice').value;
+                if (!cat) return shakeField('categorySelect');
+                if (!title) return shakeField('adTitle');
+                if (!desc) return shakeField('adDesc');
+                if (!price) return shakeField('adPrice');
+            }
+            if (currentStep === 2) {
+                const wilaya = document.getElementById('wilayaSelect').value;
+                if (!wilaya) return shakeField('wilayaSelect');
+            }
+            showStep(step);
+        }
+
+        function prevStep(step) {
+            showStep(step);
+        }
+
+        function shakeField(id) {
+            const el = document.getElementById(id);
+            el.classList.add('error');
+            el.style.animation = 'shake 0.4s ease';
+            el.focus();
+            setTimeout(() => { el.classList.remove('error'); el.style.animation = ''; }, 600);
+        }
+
+        function updateCharCounter(input, counterId, max) {
+            const counter = document.getElementById(counterId);
+            const len = input.value.length;
+            counter.textContent = len + ' / ' + max;
+            counter.className = 'char-counter' + (len > max * 0.9 ? ' limit' : len > max * 0.75 ? ' warn' : '');
+        }
+
+        function updateSubcategories() {
+            const cat = document.getElementById('categorySelect').value;
+            const group = document.getElementById('subcategoryGroup');
+            const select = document.getElementById('subcategorySelect');
+            const subs = {
+                vehicules: ['Voitures', 'Motos', 'Camions', 'Pieces', 'Accessoires'],
+                immobilier: ['Appartements', 'Villas', 'Terrains', 'Locaux', 'Locations'],
+                electronique: ['Telephones', 'Ordinateurs', 'TV', 'Audio', 'Gaming'],
+                mode: ['Vetements', 'Chaussures', 'Accessoires', 'Montres', 'Sacs'],
+                emplois: ['CDI', 'CDD', 'Stage', 'Freelance', 'Interim'],
+                services: ['BTP', 'Informatique', 'Transport', 'Menage', 'Cours']
+            };
+            if (cat && subs[cat]) {
+                select.innerHTML = '<option value="">Selectionnez</option>' + subs[cat].map(s => '<option>' + s + '</option>').join('');
+                group.style.display = 'block';
+            } else {
+                group.style.display = 'none';
+            }
+        }
+
+        function updateCommunes() {
+            const wilaya = document.getElementById('wilayaSelect').value;
+            const select = document.getElementById('communeSelect');
+            const communes = {
+                '16 - Alger': ['Alger Centre', 'Bab El Oued', 'Hydra', 'Ben Aknoun', 'El Biar', 'Bir Mourad Rais', 'Bab Ezzouar', 'Dar El Beida'],
+                '31 - Oran': ['Oran Centre', 'Es Senia', 'Bir El Djir', 'Ain Turk', 'Gambetta', 'El Hamri'],
+                '25 - Constantine': ['Constantine Centre', 'El Khroub', 'Ain Smara', 'Didouche Mourad', 'Hamma Bouziane'],
+                '23 - Annaba': ['Annaba Centre', 'El Bouni', 'El Hadjar', 'Sidi Amar', 'Chetaibi']
+            };
+            if (communes[wilaya]) {
+                select.innerHTML = '<option value="">Selectionnez</option>' + communes[wilaya].map(c => '<option>' + c + '</option>').join('');
+            } else {
+                select.innerHTML = '<option value="">Selectionnez</option>';
+            }
+        }
+
+        function formatPhone(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 10) v = v.slice(0, 10);
+            let formatted = '';
+            for (let i = 0; i < v.length; i++) {
+                if (i > 0 && i % 2 === 0) formatted += ' ';
+                formatted += v[i];
+            }
+            input.value = formatted;
+        }
+
+        function handleTagInput(e) {
+            if (e.key === 'Enter' && e.target.value.trim()) {
+                e.preventDefault();
+                const wrap = document.getElementById('tagsWrap');
+                const input = document.getElementById('tagsInput');
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.innerHTML = e.target.value.trim() + ' <span class="tag-remove" onclick="this.parentElement.remove()">×</span>';
+                wrap.insertBefore(tag, input);
+                input.value = '';
+            }
+        }
+
+        const uploadZone = document.getElementById('uploadZone');
+        uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+        uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+        uploadZone.addEventListener('drop', (e) => { e.preventDefault(); uploadZone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+
+        function handleFiles(files) {
+            const grid = document.getElementById('previewGrid');
+            Array.from(files).forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                if (uploadedFiles.length >= 20) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const idx = uploadedFiles.length;
+                    uploadedFiles.push(file);
+                    const item = document.createElement('div');
+                    item.className = 'preview-item' + (idx === 0 ? ' is-main' : '');
+                    item.dataset.index = idx;
+                    item.innerHTML = '<img src="' + e.target.result + '" alt="">' +
+                        (idx === 0 ? '<span class="preview-main-badge">Principal</span>' : '') +
+                        '<button class="preview-remove" onclick="removeImage(' + idx + ', this)">×</button>';
+                    item.addEventListener('click', (ev) => {
+                        if (ev.target.classList.contains('preview-remove')) return;
+                        document.querySelectorAll('.preview-item').forEach(p => {
+                            p.classList.remove('is-main');
+                            const badge = p.querySelector('.preview-main-badge');
+                            if (badge) badge.remove();
+                        });
+                        item.classList.add('is-main');
+                        const badge = document.createElement('span');
+                        badge.className = 'preview-main-badge';
+                        badge.textContent = 'Principal';
+                        item.appendChild(badge);
+                    });
+                    grid.appendChild(item);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeImage(index, btn) {
+            event.stopPropagation();
+            uploadedFiles[index] = null;
+            const item = btn.closest('.preview-item');
+            item.style.animation = 'scaleIn 0.2s ease reverse';
+            setTimeout(() => item.remove(), 200);
+        }
+
+        function saveDraft() {
+            const draft = {
+                category: document.getElementById('categorySelect').value,
+                title: document.getElementById('adTitle').value,
+                description: document.getElementById('adDesc').value,
+                price: document.getElementById('adPrice').value,
+                condition: document.getElementById('adCondition').value,
+                wilaya: document.getElementById('wilayaSelect').value,
+                phone: document.getElementById('phoneInput').value,
+                savedAt: new Date().toISOString()
+            };
+            localStorage.setItem('postDraft', JSON.stringify(draft));
+            const btn = event.currentTarget;
+            const original = btn.innerHTML;
+            btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Sauvegarde !';
+            btn.style.borderColor = 'var(--success)';
+            btn.style.color = 'var(--success)';
+            setTimeout(() => { btn.innerHTML = original; btn.style.borderColor = ''; btn.style.color = ''; }, 2000);
+        }
+
+        function loadDraft() {
+            const draft = JSON.parse(localStorage.getItem('postDraft') || 'null');
+            if (!draft) return;
+            const age = (Date.now() - new Date(draft.savedAt).getTime()) / 60000;
+            if (age > 1440) { localStorage.removeItem('postDraft'); return; }
+            if (draft.category) document.getElementById('categorySelect').value = draft.category;
+            if (draft.title) { document.getElementById('adTitle').value = draft.title; updateCharCounter(document.getElementById('adTitle'), 'titleCounter', 100); }
+            if (draft.description) { document.getElementById('adDesc').value = draft.description; updateCharCounter(document.getElementById('adDesc'), 'descCounter', 2000); }
+            if (draft.price) document.getElementById('adPrice').value = draft.price;
+            if (draft.condition) document.getElementById('adCondition').value = draft.condition;
+            if (draft.wilaya) document.getElementById('wilayaSelect').value = draft.wilaya;
+            if (draft.phone) document.getElementById('phoneInput').value = draft.phone;
+            updateSubcategories();
+            updateCommunes();
+        }
+
+        function publishAd() {
+            const btn = document.getElementById('publishBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="animation: spin 1s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Publication...';
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Publier';
+                document.getElementById('successOverlay').classList.add('active');
+                localStorage.removeItem('postDraft');
+            }, 2000);
+        }
+
+        loadDraft();
+
+        const style = document.createElement('style');
+        style.textContent = '@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} } @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }';
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
