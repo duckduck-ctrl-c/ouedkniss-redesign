@@ -510,5 +510,15 @@ document.addEventListener('click', (e) => {
             });
         });
     </script>
+<script>
+        // Highlight current page in mobile menu
+        document.querySelectorAll('.mobile-menu-link').forEach(link => {
+            const linkPage = link.href.split('/').pop();
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
 </body>
 </html>

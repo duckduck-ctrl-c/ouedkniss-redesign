@@ -184,7 +184,18 @@
             .lang-btn svg:first-child { display: none; }
             .back-to-top { bottom: 0.75rem; right: 0.75rem; width: 38px; height: 38px; }
             .mobile-menu { padding: 1.5rem; }
-            .mobile-menu-link { font-size: 1.1rem; }
+            .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .mobile-menu-link {
+            font-size: 1.1rem;
+        }
+        .mobile-menu-link:hover,
+        .mobile-menu-link.active {
+            background: var(--surface-light);
+            color: var(--accent);
         }
     
         /* ============ FLUID RESPONSIVE ============ */
@@ -532,6 +543,16 @@ document.addEventListener('click', (e) => {
             });
         }, { threshold: 0.1 });
         cards.forEach(card => observer.observe(card));
+    </script>
+<script>
+        // Highlight current page in mobile menu
+        document.querySelectorAll('.mobile-menu-link').forEach(link => {
+            const linkPage = link.href.split('/').pop();
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
     </script>
 </body>
 </html>
