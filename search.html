@@ -99,9 +99,23 @@
         .listing-location { color: var(--text-muted); font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; }
         .listing-time { color: var(--text-muted); font-size: 0.8rem; }
 
-        .mobile-menu { display: none; position: fixed; inset: 0; background: var(--primary); z-index: 999; padding: 2rem; flex-direction: column; gap: 0.5rem; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
-        .mobile-menu.active { display: flex; opacity: 1; visibility: visible; }
-        .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.3rem; padding: 1rem 0; border-bottom: 1px solid var(--surface-light); transform: translateX(-20px); opacity: 0; transition: all 0.3s ease; }
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: var(--primary);
+            z-index: 999;
+            padding: 2rem;
+            flex-direction: column;
+            gap: 0.5rem;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+            pointer-events: all;
+        }
+        .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.3rem; padding: 1rem 0; border-bottom: 1px solid var(--surface-light); transform: translateX(30px); opacity: 0; transition: all 0.3s ease; }
         .mobile-menu.active a { transform: translateX(0); opacity: 1; }
         .mobile-menu.active a:nth-child(2) { transition-delay: 0.05s; }
         .mobile-menu.active a:nth-child(3) { transition-delay: 0.1s; }
