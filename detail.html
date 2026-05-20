@@ -152,6 +152,7 @@
         @media (max-width: 1024px) { .detail-wrapper { grid-template-columns: 1fr; } .seller-card { position: static; } .footer-container { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 768px) {
             .nav-center, .nav-actions .btn:not(.btn-icon) { display: none; }
+            .mobile-menu-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--surface-light); }
             .mobile-toggle { display: flex; }
             .detail-wrapper { padding: 6rem 1rem 2rem; gap: 1.5rem; }
             .main-image { height: 250px; }
@@ -298,6 +299,48 @@
             padding-top: clamp(1rem, 2vw, 1.5rem);
             flex-wrap: wrap;
             gap: 1rem;
+        }
+    
+        .mobile-menu-actions { display: none; }
+        .mobile-menu-btn {
+            display: block;
+            text-align: center;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .mobile-menu-btn-outline {
+            background: transparent;
+            border: 1.5px solid rgba(255, 51, 102, 0.4);
+            color: var(--accent);
+        }
+        .mobile-menu-btn-primary {
+            background: var(--gradient-hero);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3);
+        }
+        .mobile-menu-btn {
+            display: block;
+            text-align: center;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .mobile-menu-btn-outline {
+            background: transparent;
+            border: 1.5px solid rgba(255, 51, 102, 0.4);
+            color: var(--accent);
+        }
+        .mobile-menu-btn-primary {
+            background: var(--gradient-hero);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3);
         }
     </style>
 </head>

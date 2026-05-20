@@ -109,6 +109,7 @@
         @media (max-width: 1024px) { .footer-container { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 768px) {
             .nav-center, .nav-actions .btn:not(.btn-icon) { display: none; }
+            .mobile-menu-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--surface-light); }
             .mobile-toggle { display: flex; }
             .page-header { padding: 7rem 1rem 2rem; }
             .page-header h1 { font-size: 1.8rem; }
@@ -244,6 +245,48 @@
             flex-wrap: wrap;
             gap: 1rem;
         }
+    
+        .mobile-menu-actions { display: none; }
+        .mobile-menu-btn {
+            display: block;
+            text-align: center;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .mobile-menu-btn-outline {
+            background: transparent;
+            border: 1.5px solid rgba(255, 51, 102, 0.4);
+            color: var(--accent);
+        }
+        .mobile-menu-btn-primary {
+            background: var(--gradient-hero);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3);
+        }
+        .mobile-menu-btn {
+            display: block;
+            text-align: center;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .mobile-menu-btn-outline {
+            background: transparent;
+            border: 1.5px solid rgba(255, 51, 102, 0.4);
+            color: var(--accent);
+        }
+        .mobile-menu-btn-primary {
+            background: var(--gradient-hero);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3);
+        }
     </style>
 </head>
 <body>
@@ -288,6 +331,11 @@
         <a href="listings.html" data-i18n="listings">Annonces</a>
         <a href="search.html" data-i18n="search">Recherche</a>
         <a href="post.html" data-i18n="post_ad">Publier une annonce</a>
+    
+        <div class="mobile-menu-actions">
+            <a href="post.html" class="mobile-menu-btn mobile-menu-btn-outline" data-i18n="post_ad">+ Publier</a>
+            <a href="login.html" class="mobile-menu-btn mobile-menu-btn-primary" data-i18n="login">Connexion</a>
+        </div>
     </div>
 
     <div class="page-header">
