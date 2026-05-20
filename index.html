@@ -1018,12 +1018,32 @@
         .mobile-menu-close:hover {
             background: var(--surface-light);
         }
-        .mobile-menu a {
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .mobile-menu-link {
             color: var(--text);
             text-decoration: none;
-            font-size: 1.3rem;
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--surface-light);
+            font-size: 1.15rem;
+            font-weight: 500;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        .mobile-menu-link:hover,
+        .mobile-menu-link.active {
+            background: var(--surface-light);
+            color: var(--accent);
+        }
+        .mobile-menu-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--surface-light);
         }
         /* ============ ANIMATIONS ============ */
         @keyframes fadeInUp {
@@ -1458,10 +1478,12 @@
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
-        <a href="index.html" data-i18n="home">Accueil</a>
-        <a href="categories.html" data-i18n="categories">Categories</a>
-        <a href="listings.html" data-i18n="listings">Annonces</a>
-        <a href="search.html" data-i18n="search">Recherche</a>
+        <div class="mobile-menu-links">
+            <a href="index.html" class="mobile-menu-link" data-i18n="home">Accueil</a>
+            <a href="categories.html" class="mobile-menu-link" data-i18n="categories">Categories</a>
+            <a href="listings.html" class="mobile-menu-link" data-i18n="listings">Annonces</a>
+            <a href="search.html" class="mobile-menu-link" data-i18n="search">Recherche</a>
+        </div>
         <div class="mobile-menu-actions">
             <a href="post.html" class="mobile-menu-btn mobile-menu-btn-outline" data-i18n="post_ad">+ Publier</a>
             <a href="login.html" class="mobile-menu-btn mobile-menu-btn-primary" data-i18n="login">Connexion</a>
