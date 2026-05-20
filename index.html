@@ -1288,8 +1288,9 @@
         }
     
         
+        .mobile-menu-actions { display: none; }
         @media (max-width: 768px) {
-            .mobile-menu-actions { display: flex; }
+            .mobile-menu-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--surface-light); }
             .nav-center { display: none; }
             .nav-actions .btn:not(.btn-icon) { display: none; }
             
@@ -1379,14 +1380,7 @@
             background: var(--surface-light);
             color: var(--accent);
         }
-        .mobile-menu-actions {
-            display: none;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--surface-light);
-        }
+
         .mobile-menu-btn {
             display: block;
             text-align: center;
