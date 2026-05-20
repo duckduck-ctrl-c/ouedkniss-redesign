@@ -373,6 +373,28 @@
             .auth-card { padding: 2rem 1.5rem; }
             .social-buttons { flex-direction: column; }
         }
+    
+        @media (max-width: 768px) {
+            .nav-container { padding: 0 1rem; height: 64px; }
+            .logo-mark { width: 38px; height: 38px; }
+            .logo-text { font-size: 1.3rem; }
+            .lang-btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
+            .nav-actions .btn-icon { width: 36px; height: 36px; }
+            .back-to-top { bottom: 1rem; right: 1rem; width: 42px; height: 42px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container { padding: 0 0.75rem; height: 56px; }
+            .logo-mark { width: 34px; height: 34px; font-size: 0.95rem; }
+            .logo-text { font-size: 1.15rem; }
+            .nav-actions { gap: 0.4rem; }
+            .nav-actions .btn-icon { width: 34px; height: 34px; }
+            .lang-btn { padding: 0.3rem 0.5rem; font-size: 0.75rem; }
+            .lang-btn svg:first-child { display: none; }
+            .back-to-top { bottom: 0.75rem; right: 0.75rem; width: 38px; height: 38px; }
+            .mobile-menu { padding: 1.5rem; }
+            .mobile-menu a { font-size: 1.1rem; }
+        }
     </style>
 </head>
 <body>
